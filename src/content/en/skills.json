@@ -19,6 +19,18 @@
       ]
     },
     {
+      "name": "AI Agent Engineering",
+      "items": [
+        { "name": "Agent Workflows", "level": 4 },
+        { "name": "Tool Use / MCP", "level": 4 },
+        { "name": "Skills / Harness", "level": 4 },
+        { "name": "Context Eng.", "level": 4 },
+        { "name": "Multi-Agent", "level": 4 },
+        { "name": "Agent Evals", "level": 4 },
+        { "name": "On-Device / WebAI", "level": 3 }
+      ]
+    },
+    {
       "name": "Engineering",
       "items": [
         { "name": "Node.js", "level": 4 },

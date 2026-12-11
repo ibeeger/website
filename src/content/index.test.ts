@@ -31,6 +31,8 @@ describe('loadContent(lang)', () => {
     // 用分组名这个语言特征词，确认返给 en 的确实是英文分组、zh 的确实是中文分组。
     expect(loadContent('en')['/home/guest/skills.json']).toContain('Languages')
     expect(loadContent('zh')['/home/guest/skills.json']).toContain('语言')
+    expect(loadContent('en')['/home/guest/skills.json']).toContain('AI Agent Engineering')
+    expect(loadContent('zh')['/home/guest/skills.json']).toContain('AI Agent 落地')
   })
 
   it('语言目录名不出现在 VFS 路径里 —— ls 应当看到 about.md 而不是 en/about.md', () => {

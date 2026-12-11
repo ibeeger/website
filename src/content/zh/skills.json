@@ -19,6 +19,18 @@
       ]
     },
     {
+      "name": "AI Agent 落地",
+      "items": [
+        { "name": "Agent 工作流编排", "level": 4 },
+        { "name": "Tool Use / MCP", "level": 4 },
+        { "name": "Skills / Harness", "level": 4 },
+        { "name": "Context 工程", "level": 4 },
+        { "name": "多 Agent 协作", "level": 4 },
+        { "name": "Eval / 评测闭环", "level": 4 },
+        { "name": "端侧 AI / WebAI", "level": 3 }
+      ]
+    },
+    {
       "name": "工程",
       "items": [
         { "name": "Node.js", "level": 4 },
