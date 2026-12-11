@@ -13,7 +13,7 @@
     "lint": "eslint ."
   },
   "keywords": [],
-  "author": "cuixiaohan <mr.web0310@gmail.com>",
+  "author": "cuixiaohan <seanbean90815@gmail.com>",
   "license": "UNLICENSED",
   "packageManager": "pnpm@10.13.1",
   "dependencies": {

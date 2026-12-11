@@ -9,7 +9,7 @@ function makeJwt(payload: Record<string, unknown>): string {
   return `eyJhbGciOiJSUzI1NiJ9.${b64}.fake-signature`
 }
 
-const FULL = { sub: '1234567890', name: 'Xiaohan Cui', email: 'mr.web0310@gmail.com', picture: 'https://x/y.png' }
+const FULL = { sub: '1234567890', name: 'Xiaohan Cui', email: 'seanbean90815@gmail.com', picture: 'https://x/y.png' }
 
 describe('decodeIdToken', () => {
   it('解出 sub / name / email / picture', () => {

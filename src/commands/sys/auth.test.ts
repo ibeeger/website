@@ -13,7 +13,7 @@ function makeJwt(payload: Record<string, unknown>): string {
   return `eyJhbGciOiJSUzI1NiJ9.${b64}.fake-signature`
 }
 
-const JWT = makeJwt({ sub: '1', name: 'Xiaohan Cui', email: 'mr.web0310@gmail.com' })
+const JWT = makeJwt({ sub: '1', name: 'Xiaohan Cui', email: 'seanbean90815@gmail.com' })
 
 /** 替掉「怎么拿到 credential」这一步 —— 真实实现要弹 Google 的窗，单测里弹不了。 */
 const grants = (jwt: string) => createLogin(async () => jwt)
@@ -33,7 +33,7 @@ describe('login', () => {
     const r = await runCmd(grants(JWT), ['login'], ctx)
     expect(r.code).toBe(0)
     expect(r.out).toContain('Xiaohan Cui')
-    expect(r.out).toContain('mr.web0310@gmail.com')
+    expect(r.out).toContain('seanbean90815@gmail.com')
     expect(ctx.auth.identity()?.sub).toBe('1')
     expect(ctx.env.get('USER')).toBe('xiaohan')
   })
@@ -99,7 +99,7 @@ describe('whoami', () => {
 
   it('已登录时输出姓名与邮箱', async () => {
     await runCmd(grants(JWT), ['login'], ctx)
-    expect((await runCmd(whoami, ['whoami'], ctx)).out).toBe('Xiaohan Cui <mr.web0310@gmail.com>\n')
+    expect((await runCmd(whoami, ['whoami'], ctx)).out).toBe('Xiaohan Cui <seanbean90815@gmail.com>\n')
   })
 
   it('logout 之后回到 guest', async () => {
