@@ -46,4 +46,41 @@ describe('loadContent(lang)', () => {
     expect(loadContent('en')['/etc/passwd']).toBe(loadContent('zh')['/etc/passwd'])
     expect(loadContent('en')['/proc/version']).toBe(loadContent('zh')['/proc/version'])
   })
+
+  it('中英文项目文件集合完全对称，且各自有独立译文', () => {
+    const en = loadContent('en')
+    const zh = loadContent('zh')
+    const projectPaths = (files: Record<string, string>) =>
+      Object.keys(files).filter(p => p.startsWith('/home/guest/projects/')).sort()
+
+    const enProjects = projectPaths(en)
+    const zhProjects = projectPaths(zh)
+    expect(enProjects).toEqual(zhProjects)
+    expect(enProjects.length).toBeGreaterThanOrEqual(8)
+
+    for (const path of enProjects) {
+      expect(en[path]).not.toBe(zh[path])
+    }
+  })
+
+  it('已上线的 7 个线上案例都出现在中英文项目目录中', () => {
+    const expectedUrls = [
+      'https://doodle.xiaohan.dev',
+      'https://clickdoc.xiaohan.dev',
+      'https://font.xiaohan.dev',
+      'https://svg.xiaohan.dev',
+      'https://lexicon.xiaohan.dev',
+      'https://phy.xiaohan.dev',
+      'https://ph.xiaohan.dev',
+    ]
+    for (const lang of ['en', 'zh'] as const) {
+      const joined = Object.entries(loadContent(lang))
+        .filter(([p]) => p.startsWith('/home/guest/projects/'))
+        .map(([, content]) => content)
+        .join('\n')
+      for (const url of expectedUrls) {
+        expect(joined).toContain(url)
+      }
+    }
+  })
 })
